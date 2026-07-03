@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg: #f4f7f9;
+  --panel: #ffffff;
+  --sidebar: #eef3f6;
+  --surface: rgba(255, 255, 255, 0.82);
+  --border: rgba(29, 41, 57, 0.12);
+  --text-primary: #17202a;
+  --text-secondary: #667085;
+  --accent: #2563eb;
+  --accent2: #0891b2;
+  --accent3: #f59e0b;
+  --glow-shadow: rgba(37, 99, 235, 0.08);
+}
+
+.dark {
+  --bg: #111827;
+  --panel: #17202a;
+  --sidebar: #0f1720;
+  --surface: rgba(23, 32, 42, 0.86);
+  --border: rgba(226, 232, 240, 0.12);
+  --text-primary: #f8fafc;
+  --text-secondary: #a7b0bd;
+  --accent: #3b82f6;
+  --accent2: #22d3ee;
+  --accent3: #fbbf24;
+  --glow-shadow: rgba(34, 211, 238, 0.08);
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html,
+body {
+  min-height: 100vh;
+  width: 100%;
+  overflow-x: hidden;
+  background: var(--bg);
+  color: var(--text-primary);
+}
+
+img,
+svg,
+video,
+canvas {
+  max-width: 100%;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+body {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.55), transparent 360px);
+}
+
+.dark body {
+  background-image: linear-gradient(180deg, rgba(255, 255, 255, 0.03), transparent 360px);
+}
+
+.glass,
+.glass-strong {
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  background: var(--surface);
+  box-shadow: 0 12px 28px var(--glow-shadow);
+}
+
+.gradient-text {
+  background: linear-gradient(120deg, var(--accent), var(--accent2));
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.scanline::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(transparent 0%, rgba(34, 211, 238, 0.08) 50%, transparent 100%);
+  background-size: 100% 10px;
+  mix-blend-mode: screen;
+}
+
+.dot-pulse {
+  height: 8px;
+  width: 8px;
+  border-radius: 999px;
+  background: var(--accent2);
+  box-shadow: 0 0 12px var(--accent2);
+  animation: dot-pulse 1.4s infinite;
+}
+
+@keyframes dot-pulse {
+  0%,
+  100% {
+    opacity: 0.5;
+    transform: scale(0.8);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.25);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  border-radius: 8px;
+  background: rgba(102, 112, 133, 0.35);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(102, 112, 133, 0.55);
+}

@@ -1,0 +1,15 @@
+fastapi==0.115.0
+uvicorn[standard]==0.32.0
+python-dotenv==1.0.1
+httpx==0.27.2
+edge-tts>=7.0.0,<8.0.0
+gTTS==2.5.4
+opencv-python-headless==4.10.0.84
+numpy==1.26.4; python_version < "3.13"
+numpy==2.1.3; python_version >= "3.13"
+Pillow==10.4.0; python_version < "3.13"
+Pillow>=11.0.0,<12.0.0; python_version >= "3.13"
+python-multipart==0.0.12
+websockets==13.1
+# picamera2 is preinstalled on Raspberry Pi OS; uncomment if needed:
+# picamera2
